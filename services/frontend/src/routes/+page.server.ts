@@ -1,4 +1,4 @@
-import { type User, UserService } from "@/features/user";
+import { type User, UserService } from "@features/user";
 import type { PageServerLoad } from "./$types";
 import { error } from "@sveltejs/kit";
 

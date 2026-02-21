@@ -7,8 +7,9 @@ const config = {
     adapter: adapter(),
     alias: {
       "@/*": "./src/lib/*",
-      "@ui/*": "./src/lib/ui/*",
       "@features/*": "./src/lib/features/*",
+      "@components/*": "./src/lib/components/*",
+      "@ui/*": "./src/lib/components/ui/*",
     },
   },
 };
