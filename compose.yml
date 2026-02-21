@@ -1,0 +1,24 @@
+services:
+  proxy:
+    image: traefik:v3
+    command:
+      - "--entryPoints.web.address=:80"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  frontend:
+    build:
+      context: services/frontend
+      dockerfile: Dockerfile
+      target: ${ENV:-development}
+    volumes:
+      - ./services/frontend:/app:cached
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`${HOSTNAME:-localhost}`)"
+      - "traefik.http.services.frontend.loadbalancer.server.port=3000"

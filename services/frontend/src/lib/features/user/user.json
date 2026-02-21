@@ -1,0 +1,14 @@
+{
+  "username": "LucasVbr",
+  "avatar": {
+    "src": "https://github.com/lucasvbr.png",
+    "fallback": "LV"
+  },
+  "links": [
+    {
+      "title": "Github",
+      "icon": "github",
+      "url": "https://github.com/lucasvbr"
+    }
+  ]
+}
