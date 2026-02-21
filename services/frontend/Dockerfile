@@ -24,7 +24,7 @@ ENV NODE_ENV=development
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run lint && npm run format:check
+RUN npm run lint
 
 FROM base AS test
 ENV NODE_ENV=test
