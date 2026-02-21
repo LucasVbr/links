@@ -15,7 +15,7 @@ CMD ["npx", "vite", "dev", "--host", "0.0.0.0", "--port", "3000"]
 FROM base AS build
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npx vite build
 
