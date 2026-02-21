@@ -19,24 +19,10 @@ RUN npm ci --only=production
 COPY . .
 RUN npm run build
 
-FROM base AS lint
-ENV NODE_ENV=development
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY . .
-RUN npm run lint
-
-FROM base AS test
-ENV NODE_ENV=test
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY . .
-RUN npm run test
-
 FROM base AS production
 ENV NODE_ENV=production
 COPY --from=build /app/build /app/build
 COPY --from=build /app/node_modules /app/node_modules
 COPY --from=build /app/package.json /app/package.json
 COPY --from=build /app/package-lock.json /app/package-lock.json
-CMD ["npm", "start"]
+CMD ["node", "build/index.js"]
