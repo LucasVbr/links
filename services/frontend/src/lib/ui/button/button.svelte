@@ -48,15 +48,7 @@
 </script>
 
 <script lang="ts">
-  import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-
-  const handleClick = (e: MouseEvent) => {
-    if (!disabled && typeof href === "string" && href.startsWith("/")) {
-      e.preventDefault();
-      goto(resolve(href));
-    }
-  };
 
   let {
     class: className,
@@ -85,7 +77,6 @@
     role={disabled ? "link" : undefined}
     tabindex={disabled ? -1 : undefined}
     {...restProps}
-    onclick={handleClick}
   >
     {@render children?.()}
   </a>

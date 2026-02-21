@@ -3,13 +3,10 @@ WORKDIR /app
 EXPOSE 3000
 
 FROM base AS development
-ENV NODE_ENV=development
-
 COPY package.json package-lock.json ./
-RUN npm ci
-ENV PATH=/app/node_modules/.bin:$PATH
+RUN npm i
 COPY . .
-
+RUN sh -c "svelte-kit sync || echo ''"
 CMD ["npx", "vite", "dev", "--host", "0.0.0.0", "--port", "3000"]
 
 FROM base AS build

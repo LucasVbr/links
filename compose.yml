@@ -18,6 +18,7 @@ services:
       target: ${ENV:-development}
     volumes:
       - ./services/frontend:/app:cached
+      - /app/node_modules
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.frontend.rule=Host(`${HOSTNAME:-localhost}`)"

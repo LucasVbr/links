@@ -7,8 +7,18 @@
   "links": [
     {
       "title": "Github",
-      "icon": "github",
+      "icon": "lucide:github",
       "url": "https://github.com/lucasvbr"
+    },
+    {
+      "title": "LinkedIn",
+      "icon": "lucide:linkedin",
+      "url": "https://www.linkedin.com/in/lucasvbr/"
+    },
+    {
+      "title": "Email",
+      "icon": "lucide:mail",
+      "url": "mailto:contact@lucasvbr.dev"
     }
   ]
 }

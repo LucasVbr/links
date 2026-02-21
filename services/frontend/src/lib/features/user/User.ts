@@ -10,7 +10,7 @@ const UserValidator = z.object({
     z.object({
       title: z.string(),
       icon: z.string().optional(),
-      url: z.url(),
+      url: z.string(),
     }),
   ),
 });

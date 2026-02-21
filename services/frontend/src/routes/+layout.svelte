@@ -7,6 +7,7 @@
 
 <svelte:head>
   <link rel="icon" href={favicon} />
+  <title>LucasVbr • Links</title>
 </svelte:head>
 <section class="grid min-h-screen place-items-center">
   {@render children()}
