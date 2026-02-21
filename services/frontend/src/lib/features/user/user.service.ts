@@ -2,25 +2,25 @@ import { type User, UserValidator } from "@features/user";
 import mock from "./user.data.json";
 
 /**
- * Service is a singleton class responsible for managing user data.
+ * UserService is a singleton class responsible for managing user data.
  * It provides methods to fetch user data, which in this case is simulated with a mock JSON file.
  */
-export class Service {
-  private static instance: Service;
+export class UserService {
+  private static instance: UserService;
 
   private constructor() {}
 
   /**
-   * Returns the singleton instance of the Service.
+   * Returns the singleton instance of the UserService.
    * If the instance does not exist, it creates a new one.
    *
-   * @returns The singleton instance of Service.
+   * @returns The singleton instance of UserService.
    */
-  public static getInstance(): Service {
-    if (!Service.instance) {
-      Service.instance = new Service();
+  public static getInstance(): UserService {
+    if (!UserService.instance) {
+      UserService.instance = new UserService();
     }
-    return Service.instance;
+    return UserService.instance;
   }
 
   /**

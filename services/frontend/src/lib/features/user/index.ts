@@ -1,18 +1,15 @@
 import Card from "./user-card.svelte";
 import Avatar from "./user-avatar.svelte";
-import { type Type, Validator } from "./user";
-import { Service } from "./user.service";
+import { type User, UserValidator } from "./User";
+import { UserService } from "./user.service";
 
 export {
   Card,
   Avatar,
-  type Type,
-  Validator,
-  Service,
+  type User,
+  UserValidator,
+  UserService,
   //
   Card as UserCard,
   Avatar as UserAvatar,
-  Validator as UserValidator,
-  type Type as User,
-  Service as UserService,
 };

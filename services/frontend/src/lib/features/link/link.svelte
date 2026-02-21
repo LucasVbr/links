@@ -1,6 +1,6 @@
 <script lang="ts">
   import { type Link } from "@features/link";
-  import Button from "@ui/button/button.svelte";
+  import { Button } from "@ui/button";
   import Icon from "@iconify/svelte";
 
   interface Props {

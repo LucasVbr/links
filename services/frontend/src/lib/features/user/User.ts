@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { LinkValidator } from "@/features/link";
+import { LinkValidator } from "@features/link";
 
-const Validator = z.object({
+const UserValidator = z.object({
   username: z.string(),
   avatar: z.object({
     src: z.url(),
@@ -10,5 +10,5 @@ const Validator = z.object({
   links: z.array(LinkValidator),
 });
 
-export type Type = z.infer<typeof Validator>;
-export { Validator };
+export type User = z.infer<typeof UserValidator>;
+export { UserValidator };

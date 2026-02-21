@@ -1,15 +1,13 @@
 import Item from "./link.svelte";
 import List from "./link-list.svelte";
-import { type Type, Validator } from "./Link";
+import { type Link, LinkValidator } from "./Link";
 
 export {
   Item,
   List,
-  type Type,
-  Validator,
+  type Link,
+  LinkValidator,
   //
   Item as LinkItem,
   List as LinkList,
-  Validator as LinkValidator,
-  type Type as Link,
 };
