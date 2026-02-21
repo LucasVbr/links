@@ -2,6 +2,9 @@
   import "./layout.css";
   import favicon from "@/assets/favicon.svg";
 
+  import { ModeWatcher } from "mode-watcher";
+  import { Header } from "@features/navigation";
+
   let { children } = $props();
 </script>
 
@@ -10,6 +13,12 @@
   <title>LucasVbr • Links</title>
 </svelte:head>
 
-<section class="grid min-h-screen place-items-center">
-  {@render children()}
-</section>
+<ModeWatcher />
+
+<main class="flex min-h-screen flex-col items-center justify-center">
+  <Header />
+
+  <section class="flex flex-1 items-center justify-center">
+    {@render children()}
+  </section>
+</main>
