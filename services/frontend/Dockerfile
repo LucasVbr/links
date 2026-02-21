@@ -17,7 +17,7 @@ ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --only=production
 COPY . .
-RUN npm run build
+RUN npx vite build
 
 FROM base AS production
 ENV NODE_ENV=production
