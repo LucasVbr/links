@@ -1,0 +1,21 @@
+name: Deploy to Dokploy (Production)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: https://projects.lucasvbr.dev/links
+
+    steps:
+      - name: Trigger Dokploy
+        run: |
+          curl -s -X POST ${{ secrets.DOKPLOY_WEBHOOK_URL }} \
+            -H "Content-Type: application/json" \
+            -d "{\"branch\":\"${GITHUB_REF_NAME}\"}"
