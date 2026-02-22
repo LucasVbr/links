@@ -1,9 +1,11 @@
-name: Deploy to Dokploy (Production)
+name: Deploy Frontend to Dokploy (Production)
 
 on:
   push:
     branches:
       - main
+    paths:
+      - services/frontend/**
   workflow_dispatch:
 
 jobs:
