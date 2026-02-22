@@ -1,4 +1,4 @@
-name: Deploy to Dokploy
+name: Deploy to Dokploy (Production)
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: Production
 
     steps:
       - name: Trigger Dokploy Webhook
