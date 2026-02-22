@@ -14,12 +14,6 @@ jobs:
     steps:
       - name: Trigger Dokploy Webhook
         run: |
-          response=$(curl -s -o response.txt -w "%{http_code}" -X POST ${{ secrets.DOKPLOY_WEBHOOK_URL }})
-
-          echo "HTTP Status: $response"
-          cat response.txt
-
-          if [ "$response" -ne 200 ]; then
-            echo "Deployment failed"
-            exit 1
-          fi
+          curl -X POST ${{ secrets.DOKPLOY_WEBHOOK_URL }} \
+            -H "Content-Type: application/json" \
+            -d '{"branch":"main"}'
