@@ -7,7 +7,7 @@ COPY package.json package-lock.json ./
 RUN npm i
 COPY . .
 RUN sh -c "svelte-kit sync || echo ''"
-CMD ["npx", "vite", "dev", "--host", "0.0.0.0", "--port", "3000"]
+CMD ["npx", "vite", "dev", "--port", "3000"]
 
 FROM base AS build
 COPY package.json package-lock.json ./
