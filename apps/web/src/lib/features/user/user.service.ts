@@ -1,9 +1,9 @@
 import { type User, UserValidator } from "#features/user";
-import mock from "./user.data.json";
+import data from "./user.data.json";
 
 /**
  * UserService is a singleton class responsible for managing user data.
- * It provides methods to fetch user data, which in this case is simulated with a mock JSON file.
+ * It provides methods to read user data from a JSON file.
  */
 export class UserService {
   private static instance: UserService;
@@ -24,22 +24,16 @@ export class UserService {
   }
 
   /**
-   * Simulates fetching user data from an API.
-   * In a real application, this would involve making an HTTP request to a backend service.
+   * Reads and validates the user data.
    *
-   * @returns A promise that resolves to the user data or null if validation fails.
+   * @returns The user data, or null if validation fails.
    */
   public async getUserData(): Promise<User | null> {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        try {
-          const user: User = UserValidator.parse(mock);
-          resolve(user);
-        } catch (error) {
-          console.error("Validation error:", error);
-          resolve(null);
-        }
-      }, 1000);
-    });
+    const result = UserValidator.safeParse(data);
+    if (!result.success) {
+      console.error("Validation error:", result.error);
+      return null;
+    }
+    return result.data;
   }
 }
