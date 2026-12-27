@@ -1,9 +1,9 @@
 <script lang="ts">
   import "./layout.css";
-  import favicon from "@/assets/favicon.svg";
+  import favicon from "#lib/assets/favicon.svg";
 
   import { ModeWatcher } from "mode-watcher";
-  import { Header } from "@features/navigation";
+  import { Header } from "#features/navigation";
 
   let { children } = $props();
 </script>

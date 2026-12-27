@@ -1,7 +1,7 @@
 <script lang="ts">
   import { toggleMode } from "mode-watcher";
   import Icon from "@iconify/svelte";
-  import { Button } from "@ui/button";
+  import { Button } from "#ui/button";
 </script>
 
 <Button onclick={toggleMode} variant="ghost" size="icon">

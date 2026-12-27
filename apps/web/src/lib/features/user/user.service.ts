@@ -1,4 +1,4 @@
-import { type User, UserValidator } from "@features/user";
+import { type User, UserValidator } from "#features/user";
 import mock from "./user.data.json";
 
 /**
