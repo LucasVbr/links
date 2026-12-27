@@ -22,6 +22,9 @@ updates:
       # Doit suivre la version de Node du Dockerfile
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint ne supporte pas encore TypeScript 7
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
 
   # Image Node : on reste sur la version LTS choisie dans le Dockerfile
   - package-ecosystem: docker
