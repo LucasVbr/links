@@ -26,7 +26,7 @@ git clone git@github.com:LucasVbr/links.git
 cd links
 
 # Install dependencies
-npm install --prefix ./services/frontend
+npm install --prefix ./apps/web
 ```
 
 ## Usage
