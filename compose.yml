@@ -13,11 +13,11 @@ services:
 
   frontend:
     build:
-      context: services/frontend
+      context: apps/web
       dockerfile: Dockerfile
       target: ${ENV:-development}
     volumes:
-      - ./services/frontend:/app:cached
+      - ./apps/web:/app:cached
       - /app/node_modules
     labels:
       - "traefik.enable=true"

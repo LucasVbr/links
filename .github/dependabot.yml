@@ -1,0 +1,40 @@
+version: 2
+updates:
+  # Paquets npm : une PR pour les petites mises à jour, une pour chaque lot de versions majeures
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Paris
+    versioning-strategy: increase
+    groups:
+      petites-mises-a-jour:
+        update-types: [minor, patch]
+      svelte-majeures:
+        patterns: ["svelte", "@sveltejs/*", "vite", "typescript"]
+        update-types: [major]
+      autres-majeures:
+        patterns: ["*"]
+        update-types: [major]
+    ignore:
+      # Doit suivre la version de Node du Dockerfile
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # Image Node : on reste sur la version LTS choisie dans le Dockerfile
+  - package-ecosystem: docker
+    directory: /apps/web
+    schedule:
+      interval: monthly
+      timezone: Europe/Paris
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Paris
