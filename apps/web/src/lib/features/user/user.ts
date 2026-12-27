@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LinkValidator } from "@features/link";
+import { LinkValidator } from "#features/link";
 
 const UserValidator = z.object({
   username: z.string(),

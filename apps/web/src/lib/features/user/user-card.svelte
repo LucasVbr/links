@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge } from "@ui/badge";
-  import { UserAvatar, type User } from "@features/user";
-  import { LinkList } from "@features/link";
+  import { Badge } from "#ui/badge";
+  import { UserAvatar, type User } from "#features/user";
+  import { LinkList } from "#features/link";
 
   interface Props {
     user: User;

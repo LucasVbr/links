@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Avatar, AvatarImage, AvatarFallback } from "@ui/avatar";
-  import { type User } from "@features/user";
+  import { Avatar, AvatarImage, AvatarFallback } from "#ui/avatar";
+  import { type User } from "#features/user";
 
   interface Props {
     user: User;

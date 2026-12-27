@@ -6,14 +6,6 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    sveltekit({
-      adapter: adapter(),
-      alias: {
-        "@/*": "./src/lib/*",
-        "@features/*": "./src/lib/features/*",
-        "@components/*": "./src/lib/components/*",
-        "@ui/*": "./src/lib/components/ui/*",
-      },
-    }),
+    sveltekit({ adapter: adapter() }),
   ],
 });

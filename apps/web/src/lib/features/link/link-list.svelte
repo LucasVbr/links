@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type Link, LinkItem } from "@features/link";
+  import { type Link, LinkItem } from "#features/link";
 
   interface Props {
     list: Link[];
