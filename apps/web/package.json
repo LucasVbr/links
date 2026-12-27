@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "dev:host": "vite dev --host --port 3000",
@@ -47,5 +51,10 @@
   "dependencies": {
     "mode-watcher": "^1.1.0",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "runed": {
+      "@sveltejs/kit": "$@sveltejs/kit"
+    }
   }
 }
