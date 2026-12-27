@@ -25,7 +25,9 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Même image que celle construite par Dokploy
+      - run: docker build --target production -t links .
       - name: Vérifier que le site répond
         run: |
-          PORT=3000 node build/index.js &
-          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3000/
+          docker run -d --name links -p 3000:3000 links
+          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-all-errors http://localhost:3000/ | grep -q "@LucasVbr" || { docker logs links; exit 1; }
