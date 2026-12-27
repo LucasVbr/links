@@ -71,7 +71,7 @@
     href={disabled
       ? undefined
       : typeof href === "string" && href.startsWith("/")
-        ? resolve(href)
+        ? resolve(href as "/")
         : href}
     aria-disabled={disabled}
     role={disabled ? "link" : undefined}
