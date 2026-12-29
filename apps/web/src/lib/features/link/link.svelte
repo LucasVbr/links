@@ -1,6 +1,7 @@
 <script lang="ts">
   import { type Link } from "#features/link";
   import Icon from "@iconify/svelte";
+  import { Button } from "@lucasvbr/pastel-svelte";
 
   interface Props {
     link: Link;
@@ -9,8 +10,9 @@
   let { link }: Props = $props();
 </script>
 
-<a
-  class="pastel-button pastel-button--outline w-full gap-2"
+<Button
+  variant="outline"
+  class="w-full gap-2"
   href={link.url}
   target="_blank"
   rel="external noopener noreferrer"
@@ -19,4 +21,4 @@
     <Icon icon={link.icon} />
   {/if}
   {link.title}
-</a>
+</Button>
