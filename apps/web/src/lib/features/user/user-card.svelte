@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Badge } from "@lucasvbr/pastel-svelte";
   import { UserAvatar, type User } from "#features/user";
   import { LinkList } from "#features/link";
 
@@ -12,6 +11,6 @@
 
 <div class="flex w-sm flex-col items-center justify-center gap-8 p-4">
   <UserAvatar {user} />
-  <Badge>@{user.username}</Badge>
+  <span class="pastel-badge">@{user.username}</span>
   <LinkList list={user.links} />
 </div>

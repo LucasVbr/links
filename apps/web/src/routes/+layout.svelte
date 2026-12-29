@@ -1,5 +1,8 @@
 <script lang="ts">
-  import "@fontsource-variable/instrument-sans";
+  import "@fontsource/instrument-sans/400.css";
+  import "@fontsource/instrument-sans/500.css";
+  import "@fontsource/instrument-sans/600.css";
+  import "@fontsource/instrument-sans/700.css";
   import "./layout.css";
   import favicon from "#lib/assets/favicon.svg";
 

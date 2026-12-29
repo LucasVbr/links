@@ -6,11 +6,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --pastel-font-sans:
-    "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
-}
-
 @layer base {
   body {
     @apply bg-background font-sans text-ink;
