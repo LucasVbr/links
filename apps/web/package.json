@@ -51,6 +51,10 @@
     "vite": "^8.4.6"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@lucasvbr/pastel-css": "^0.1.1",
+    "@lucasvbr/pastel-svelte": "^0.1.0",
+    "@lucasvbr/pastel-tokens": "^0.2.0",
     "mode-watcher": "^1.1.0",
     "zod": "^4.6.7"
   },
