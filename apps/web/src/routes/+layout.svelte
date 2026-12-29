@@ -14,7 +14,7 @@
   <title>LucasVbr • Links</title>
 </svelte:head>
 
-<ModeWatcher />
+<ModeWatcher lightClassNames={["light"]} />
 
 <main class="flex min-h-dvh flex-col items-center justify-center">
   <Header />
