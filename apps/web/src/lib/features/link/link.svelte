@@ -1,6 +1,6 @@
 <script lang="ts">
   import { type Link } from "#features/link";
-  import { Button } from "#ui/button";
+  import { Button } from "@lucasvbr/pastel-svelte";
   import Icon from "@iconify/svelte";
 
   interface Props {
@@ -12,10 +12,10 @@
 
 <Button
   variant="outline"
-  class="w-full"
+  class="w-full gap-2"
   href={link.url}
-  rel="external"
   target="_blank"
+  rel="external noopener noreferrer"
 >
   {#if link.icon}
     <Icon icon={link.icon} />
