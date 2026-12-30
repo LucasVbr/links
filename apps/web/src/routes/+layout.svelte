@@ -14,7 +14,6 @@
 
 <svelte:head>
   <link rel="icon" href={favicon} />
-  <title>LucasVbr • Links</title>
 </svelte:head>
 
 <ModeWatcher lightClassNames={["light"]} />
