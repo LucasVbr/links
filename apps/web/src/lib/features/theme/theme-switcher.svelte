@@ -1,6 +1,7 @@
 <script lang="ts">
   import { toggleMode } from "mode-watcher";
-  import Icon from "@iconify/svelte";
+  import Moon from "~icons/lucide/moon";
+  import Sun from "~icons/lucide/sun";
   import { Button } from "@lucasvbr/pastel-svelte";
 </script>
 
@@ -10,12 +11,12 @@
   onclick={toggleMode}
   class="relative text-ink"
 >
-  <Icon
-    icon="lucide:sun"
+  <Sun
+    aria-hidden="true"
     class="scale-100 rotate-0 transition-all! dark:scale-0 dark:-rotate-90"
   />
-  <Icon
-    icon="lucide:moon"
+  <Moon
+    aria-hidden="true"
     class="absolute scale-0 rotate-90 transition-all! dark:scale-100 dark:rotate-0"
   />
 </Button>

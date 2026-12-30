@@ -1,13 +1,15 @@
 <script lang="ts">
   import { type Link } from "#features/link";
-  import Icon from "@iconify/svelte";
   import { Button } from "@lucasvbr/pastel-svelte";
+  import { icons } from "./icons";
 
   interface Props {
     link: Link;
   }
 
   let { link }: Props = $props();
+
+  const Icon = $derived(link.icon ? icons[link.icon] : undefined);
 </script>
 
 <Button
@@ -17,8 +19,8 @@
   target="_blank"
   rel="external noopener noreferrer"
 >
-  {#if link.icon}
-    <Icon icon={link.icon} />
+  {#if Icon}
+    <Icon aria-hidden="true" />
   {/if}
   {link.title}
 </Button>
