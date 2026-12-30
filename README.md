@@ -1,11 +1,10 @@
 # Welcome to links 👋
 
-[![Version](https://img.shields.io/npm/v/links.svg)](https://www.npmjs.com/package/links)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 > A Linktree-like page that references all my contact links.
 
-### 🏠 [Homepage](https://projects.lucasvbr.dev/links)
+### 🏠 [Homepage](https://links.lucasvbr.dev)
 
 ## Prerequisites
 
