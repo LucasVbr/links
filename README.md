@@ -1,58 +1,66 @@
-# Welcome to links 👋
+# Links
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![CI](https://github.com/LucasVbr/links/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasVbr/links/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> A Linktree-like page that references all my contact links.
+My personal links page, a small self-hosted alternative to Linktree.
 
-### 🏠 [Homepage](https://links.lucasvbr.dev)
+**Live at [links.lucasvbr.dev](https://links.lucasvbr.dev)**
 
-## Prerequisites
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.jpg">
+  <img src="docs/preview-light.jpg" alt="The links page: avatar, username and buttons to GitHub, LinkedIn and email" width="600">
+</picture>
 
-Before you begin, ensure you have met the following requirements:
+## Features
 
-- [Node.js](https://nodejs.org/en/)
-- [Docker](https://www.docker.com/)
-- [Docker Compose](https://docs.docker.com/compose/)
-- [Make](https://www.gnu.org/software/make/)
+- Links, username and avatar come from a single JSON file, validated with Zod
+- Light and dark themes: follows the system, with a button to switch
+- Rendered on the server, with icons bundled at build time
+- Description and Open Graph tags, for previews when the page is shared
 
-## Install
+## Stack
+
+- [SvelteKit](https://svelte.dev/docs/kit) and Svelte 5, in TypeScript
+- [Pastel](https://github.com/LucasVbr/pastel), my own design system, with Tailwind CSS 4
+- Docker, deployed to my own server with [Dokploy](https://dokploy.com)
+
+## Getting started
+
+Requires Node 24.
 
 ```sh
-# Clone this repository
-git clone git@github.com:LucasVbr/links.git
-
-# Go into the repository
-cd links
-
-# Install dependencies
-npm install --prefix ./apps/web
+git clone https://github.com/LucasVbr/links.git
+cd links/apps/web
+npm install
+npm run dev
 ```
 
-## Usage
+The page is then available at http://localhost:5173.
+
+| Command          | Description                      |
+| ---------------- | -------------------------------- |
+| `npm run dev`    | Start the development server     |
+| `npm run build`  | Build for production             |
+| `npm run check`  | Check the types                  |
+| `npm run lint`   | Check the formatting and linting |
+| `npm run format` | Format the code                  |
+
+## Make it yours
+
+1. Edit [`user.data.json`](apps/web/src/lib/features/user/user.data.json) with your username, avatar and links.
+2. If a link needs a new icon, pick one from [Lucide](https://lucide.dev/icons) and add it to [`icons.ts`](apps/web/src/lib/features/link/icons.ts).
+3. Replace the address of the site in [`+page.svelte`](apps/web/src/routes/+page.svelte) and [`hooks.server.ts`](apps/web/src/hooks.server.ts).
+
+## Run it with Docker
 
 ```sh
-make up
+docker build --target production -t links apps/web
+docker run -p 3000:3000 links
 ```
 
-## Author
+The page is then available at http://localhost:3000. The CI builds and starts this same image on every pull request.
 
-👤 **LucasVbr**
+## License
 
-- Github: [@LucasVbr](https://github.com/LucasVbr)
-- LinkedIn: [@lucasvbr](https://linkedin.com/in/lucasvbr)
-
-## 🤝 Contributing
-
-Contributions, issues and feature requests are welcome!
-
-Feel free to check [issues page](https://github.com/LucasVbr/links/issues).
-
-## Show your support
-
-Give a ⭐️ if this project helped you!
-
-## 📝 License
-
-Copyright © 2026 [LucasVbr](https://github.com/LucasVbr).
-
-This project is [MIT](./LICENSE) licensed.
+[MIT](LICENSE) © [Lucàs Vabre](https://github.com/LucasVbr)
