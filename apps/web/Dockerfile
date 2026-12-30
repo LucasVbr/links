@@ -2,13 +2,6 @@ FROM node:24-alpine AS base
 WORKDIR /app
 EXPOSE 3000
 
-FROM base AS development
-COPY package.json package-lock.json ./
-RUN npm i
-COPY . .
-RUN sh -c "svelte-kit sync || echo ''"
-CMD ["npx", "vite", "dev", "--port", "3000"]
-
 FROM base AS build
 COPY package.json package-lock.json ./
 RUN npm i
