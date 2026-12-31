@@ -31,3 +31,6 @@ jobs:
         run: |
           docker run -d --name links -p 3000:3000 links
           curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-all-errors http://localhost:3000/ | grep -q "@LucasVbr" || { docker logs links; exit 1; }
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/nope)" = 404
+          test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: projects.lucasvbr.dev' http://localhost:3000/links)" = https://links.lucasvbr.dev/
+          docker stats --no-stream links
