@@ -1,14 +1,13 @@
 version: 2
 updates:
-  # Paquets npm : une PR pour les petites mises à jour, une pour chaque lot de versions majeures
-  - package-ecosystem: npm
+  # Paquets, installés par Bun : une PR pour les petites mises à jour, une pour chaque lot de versions majeures
+  - package-ecosystem: bun
     directory: /apps/web
     schedule:
       interval: weekly
       day: monday
       time: "07:00"
       timezone: Europe/Paris
-    versioning-strategy: increase
     groups:
       petites-mises-a-jour:
         update-types: [minor, patch]
@@ -19,22 +18,19 @@ updates:
         patterns: ["*"]
         update-types: [major]
     ignore:
-      # Doit suivre la version de Node du Dockerfile
+      # Types utilisés par la configuration de Vite : on reste sur Node 24
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
       # typescript-eslint ne supporte pas encore TypeScript 7
       - dependency-name: typescript
         versions: [">=6.1.0"]
 
-  # Image Node : on reste sur la version LTS choisie dans le Dockerfile
+  # Images Bun et nginx du Dockerfile
   - package-ecosystem: docker
     directory: /apps/web
     schedule:
       interval: monthly
       timezone: Europe/Paris
-    ignore:
-      - dependency-name: node
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
