@@ -27,24 +27,24 @@ My personal links page, a small self-hosted alternative to Linktree.
 
 ## Getting started
 
-Requires Node 24.
+Requires [Bun](https://bun.sh).
 
 ```sh
 git clone https://github.com/LucasVbr/links.git
 cd links/apps/web
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 The page is then available at http://localhost:5173.
 
 | Command          | Description                      |
 | ---------------- | -------------------------------- |
-| `npm run dev`    | Start the development server     |
-| `npm run build`  | Build for production             |
-| `npm run check`  | Check the types                  |
-| `npm run lint`   | Check the formatting and linting |
-| `npm run format` | Format the code                  |
+| `bun run dev`    | Start the development server     |
+| `bun run build`  | Build for production             |
+| `bun run check`  | Check the types                  |
+| `bun run lint`   | Check the formatting and linting |
+| `bun run format` | Format the code                  |
 
 ## Make it yours
 

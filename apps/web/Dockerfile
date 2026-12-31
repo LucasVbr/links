@@ -1,9 +1,9 @@
-FROM node:24-alpine AS build
+FROM oven/bun:1-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npx vite build
+RUN bun --bun vite build
 
 # The site is static: nginx only serves the files of the build
 FROM nginx:1-alpine-slim AS production
